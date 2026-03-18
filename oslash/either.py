@@ -86,10 +86,9 @@ class Right[T, E](Either[T, E]):
             try:
                 return self._value(other_value)
             except TypeError:
-                # Partial application for curried functions
-                return partial(self._value, other_value)  # type: ignore
+                return partial(self._value, other_value)
 
-        return something.map(mapper)
+        return something.map(lambda x: self._value(x) if callable(self._value) else self._value)
 
     # Monad Section
     # =============
