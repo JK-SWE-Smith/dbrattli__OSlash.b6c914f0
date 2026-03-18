@@ -188,7 +188,7 @@ class Cons[T](List[T]):
 
     def map[U](self, mapper: Callable[[T], U]) -> List[U]:
         """Map a function over a List."""
-        return self.tail().map(mapper).cons(mapper(self.head()))
+        return self.tail().map(mapper).cons(mapper(self.tail().head()))
 
     def apply[U](self: Cons[Callable[[T], U]], something: List[T]) -> List[U]:
         """Apply wrapped functions to wrapped values.
