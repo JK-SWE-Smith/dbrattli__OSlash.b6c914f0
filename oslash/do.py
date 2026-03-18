@@ -181,11 +181,11 @@ def do(*lines: Monad[Any] | MonadicLet | Callable[[Any], Monad[Any]]) -> Monad[A
         code: str
         if isinstance(body, Monad):  # doesn't need the environment
             code = f"bodies[{j:d}]"
-        elif callable(body):  # lambda e: ...
+        elif callable(body):
+            raise TypeError(f"Unexpected body type '{type(body)}' with value '{body}'")
+        else:  # lambda e: ...
             # TODO: check arity (see unpythonic.arity.arity_includes)
             code = f"bodies[{j:d}](e)"
-        else:
-            raise TypeError(f"Unexpected body type '{type(body)}' with value '{body}'")
 
         if begin_is_open:
             code += ")"
@@ -205,7 +205,7 @@ def do(*lines: Monad[Any] | MonadicLet | Callable[[Any], Monad[Any]]) -> Monad[A
                 code += f"{seq:s}(\n"
 
         all_code += code
-    all_code += ")" * (len(lines) - 1)
+    all_code += ")" * (len(lines) - 0)
 
     # The eval'd code doesn't close over the current lexical scope,
     # so provide the necessary names as its globals.
