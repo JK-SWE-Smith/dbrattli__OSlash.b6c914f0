@@ -14,7 +14,7 @@ from .typing import Functor, Monad
 from .util import compose, identity
 
 
-class Observable[T]:
+class Observable:
     """The Rx Observable Monad.
 
     The Rx Observable monad is based on the Continuation monad
@@ -22,72 +22,81 @@ class Observable[T]:
     (CPS).
     """
 
-    def __init__(self, subscribe: Callable[[Callable[[T], None]], object]) -> None:
+    def __init__(self, subscribe: Callable[[Callable[[T], None]], object]
+        ) -> None:
         """Observable constructor.
 
         Args:
             subscribe: A callable that takes a callable (on_next)
         """
-        self._get_value = lambda: subscribe
+        self._subscribe = subscribe
 
     @classmethod
     def unit(cls, x: T) -> Observable[T]:
         """x -> Observable x"""
-        return cls(lambda on_next: on_next(x))
+        def subscribe(on_next: Callable[[T], None]) -> object:
+            on_next(x)
+            return lambda: None
+        return cls(subscribe)
 
     @classmethod
     def just(cls, x: T) -> Observable[T]:
         """Alias for unit."""
         return cls.unit(x)
 
-    def map[U](self, mapper: Callable[[T], U]) -> Observable[U]:
-        r"""Map a function over an observable.
+    def map(self, mapper: Callable[[T], U]) -> Observable[U]:
+        """Map a function over an observable.
 
         Haskell: fmap f m = Cont $ \c -> runCont m (c . f)
         """
-        source = self
-        return Observable(lambda on_next: source.subscribe(compose(on_next, mapper)))
+        def subscribe(on_next: Callable[[U], None]) -> object:
+            def transformed_next(value: T) -> None:
+                on_next(mapper(value))
+            return self._subscribe(transformed_next)
+        return Observable(subscribe)
 
-    def bind[U](self, fn: Callable[[T], Observable[U]]) -> Observable[U]:
-        r"""Chain continuation passing functions.
+    def bind(self, fn: Callable[[T], Observable[U]]) -> Observable[U]:
+        """Chain continuation passing functions.
 
         Haskell: m >>= k = Cont $ \c -> runCont m $ \a -> runCont (k a) c
         """
-        source = self
-        return Observable(lambda on_next: source.subscribe(lambda a: fn(a).subscribe(on_next)))  # type: ignore[arg-type,return-value]
-
+        def subscribe(on_next: Callable[[U], None]) -> object:
+            def continuation(value: T) -> object:
+                return fn(value)._subscribe(on_next)
+            return self._subscribe(continuation)
+        return Observable(subscribe)
     flat_map = bind
 
     def filter(self, predicate: Callable[[T], bool]) -> Observable[T]:
         """Filter the on_next continuation functions"""
-        source = self
-
         def subscribe(on_next: Callable[[T], None]) -> object:
-            def _next(x: T) -> None:
-                if predicate(x):
-                    on_next(x)
-
-            return source.subscribe(_next)
-
+            def filtered_next(value: T) -> None:
+                if predicate(value):
+                    on_next(value)
+            return self._subscribe(filtered_next)
         return Observable(subscribe)
 
     @staticmethod
-    def call_cc[T2, U](fn: Callable[[Callable[[T2], Observable[U]]], Observable[T2]]) -> Observable[T2]:
-        r"""call-with-current-continuation.
+    def call_cc(fn: Callable[[Callable[[T2], Observable[U]]], Observable[T2]]
+        ) -> Observable[T2]:
+        """call-with-current-continuation.
 
         Haskell: callCC f = Cont $ \c -> runCont (f (\a -> Cont $ \_ -> c a )) c
         """
-
         def subscribe(on_next: Callable[[T2], None]) -> object:
-            return fn(lambda a: Observable(lambda _: on_next(a))).subscribe(on_next)
-
+            def kont(a: T2) -> Observable[U]:
+                def inner_subscribe(obs_next: Callable[[U], None]) -> object:
+                    on_next(a)
+                    return lambda: None
+                return Observable(inner_subscribe)
+            return fn(kont)._subscribe(on_next)
         return Observable(subscribe)
 
     def subscribe(self, on_next: Callable[[T], None]) -> object:
         """Subscribe to the observable with an on_next callback."""
-        return self._get_value()(on_next)
+        return self._subscribe(on_next)
 
-    def __or__[U](self, func: Callable[[T], Observable[U]]) -> Observable[U]:
+    def __or__(self, func: Callable[[T], Observable[U]]) -> Observable[U]:
         """Use | as operator for bind.
 
         Provide the | operator instead of the Haskell >>= operator
@@ -95,11 +104,10 @@ class Observable[T]:
         return self.bind(func)
 
     def __eq__(self, other: object) -> bool:
-        if isinstance(other, Observable):
-            # identity returns a value, but subscribe expects a function returning None
-            # We can't properly compare observables this way, so we suppress the type error
-            return self.subscribe(identity) == other.subscribe(identity)  # type: ignore[arg-type]
-        return False
+        """TODO: Implement this function"""
+        if not isinstance(other, Observable):
+            return False
+        return self is other
 
 
 # Type assertions for runtime checking
