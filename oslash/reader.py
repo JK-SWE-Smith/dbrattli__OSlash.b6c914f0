@@ -81,8 +81,7 @@ class Reader[Env, T]:
             try:
                 return func(value)
             except TypeError:
-                # Partial application for curried functions
-                return partial(func, value)  # type: ignore
+                return partial(func, value)()
 
         return Reader(comp)
 
