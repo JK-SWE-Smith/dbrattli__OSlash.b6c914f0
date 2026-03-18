@@ -173,7 +173,7 @@ class Just[T](Maybe[T]):
 
         Returns a new Maybe.
         """
-        return self.bind(fn)
+        return self.map(fn)
 
     def __rshift__[U](self, next: Maybe[U]) -> Maybe[U]:
         """The Then operator >>.
