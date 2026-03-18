@@ -303,7 +303,7 @@ class Nothing[T](Maybe[T]):
 
         Returns Nothing.
         """
-        return self.bind(lambda _: next)
+        return next
 
     # Utilities Section
     # =================
