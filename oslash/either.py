@@ -171,9 +171,8 @@ class Left[T, E](Either[T, E]):
         """Check equality with another Either."""
         match other:
             case Left():
-                # Cast: Pattern matching narrows other to Left[T, E]
                 other_left: Left[Any, Any] = cast(Left[Any, Any], other)
-                return self._error == other_left._error  # type: ignore[comparison-overlap]
+                return self._error != other_left._error
             case Right():
                 return False
             case _:
