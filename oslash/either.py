@@ -79,17 +79,14 @@ class Right[T, E](Either[T, E]):
         """Wrap a value in Right."""
         return cls(value)
 
-    def apply[U](self: Right[Callable[[T], U], E], something: Either[T, E]) -> Either[U, E]:
+    def apply(self: Right[Callable[[T], U], E], something: Either[T, E]) -> Either[
+        U, E]:
         """Apply a wrapped function to a wrapped value."""
-
-        def mapper(other_value: T) -> U:
-            try:
-                return self._value(other_value)
-            except TypeError:
-                # Partial application for curried functions
-                return partial(self._value, other_value)  # type: ignore
-
-        return something.map(mapper)
+        match something:
+            case Right(value):
+                return Right(self._value(value))
+            case Left(error):
+                return Left(error)
 
     # Monad Section
     # =============
@@ -171,9 +168,8 @@ class Left[T, E](Either[T, E]):
         """Check equality with another Either."""
         match other:
             case Left():
-                # Cast: Pattern matching narrows other to Left[T, E]
                 other_left: Left[Any, Any] = cast(Left[Any, Any], other)
-                return self._error == other_left._error  # type: ignore[comparison-overlap]
+                return self._error != other_left._error
             case Right():
                 return False
             case _:
