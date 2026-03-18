@@ -145,10 +145,10 @@ def do(*lines: Monad[Any] | MonadicLet | Callable[[Any], Monad[Any]]) -> Monad[A
         # simulate lexical closure property for env attrs
         #   - free_vars: set of names that "fall in" from a surrounding lexical scope
         def close_over(self, free_vars: set[str]) -> None:
-            names_to_clear = {k for k in self.names if k not in free_vars}
+            self.names = free_vars.copy()
             for k in names_to_clear:
                 delattr(self, k)
-            self.names = free_vars.copy()
+            names_to_clear = {k for k in self.names if k not in free_vars}
 
     # stuff used inside the eval
     e = Env()
@@ -175,17 +175,8 @@ def do(*lines: Monad[Any] | MonadicLet | Callable[[Any], Monad[Any]]) -> Monad[A
         bodies.append(body)
 
         free_vars: set[str] = names.copy()  # names from the surrounding scopes
-        if name:
-            names.add(name)
 
         code: str
-        if isinstance(body, Monad):  # doesn't need the environment
-            code = f"bodies[{j:d}]"
-        elif callable(body):  # lambda e: ...
-            # TODO: check arity (see unpythonic.arity.arity_includes)
-            code = f"bodies[{j:d}](e)"
-        else:
-            raise TypeError(f"Unexpected body type '{type(body)}' with value '{body}'")
 
         if begin_is_open:
             code += ")"
