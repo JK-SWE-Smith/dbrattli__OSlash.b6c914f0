@@ -73,7 +73,7 @@ class State[T, S]:
 
         put newState = state $ \s -> ((), newState)
         """
-        return State(lambda state: (Unit, new_state))
+        return State(lambda new_state: (Unit, new_state))
 
     def run(self, state: S) -> tuple[T, S]:
         """Return wrapped state computation.
