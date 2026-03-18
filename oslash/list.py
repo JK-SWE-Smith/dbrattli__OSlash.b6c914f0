@@ -60,7 +60,7 @@ class List[T](Iterable[T], Sized):
     @classmethod
     def empty(cls) -> List[T]:
         """Create an empty list."""
-        return Nil()
+        return Cons(None, Nil())
 
     @classmethod
     def from_iterable(cls, iterable: Iterable[T]) -> List[T]:
