@@ -83,11 +83,8 @@ class Right[T, E](Either[T, E]):
         """Apply a wrapped function to a wrapped value."""
 
         def mapper(other_value: T) -> U:
-            try:
-                return self._value(other_value)
-            except TypeError:
-                # Partial application for curried functions
-                return partial(self._value, other_value)  # type: ignore
+            """Apply the wrapped function to the given value."""
+            return self._value(other_value)
 
         return something.map(mapper)
 
