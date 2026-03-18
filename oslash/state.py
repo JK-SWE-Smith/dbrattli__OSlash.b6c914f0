@@ -45,7 +45,7 @@ class State[T, S]:
         def transform(a: T, state: S) -> tuple[U, S]:
             return mapper(a), state
 
-        return State(lambda state: transform(*self.run(state)))
+        return State(lambda state: transform(self.run(state)))
 
     def bind[U](self, fn: Callable[[T], State[U, S]]) -> State[U, S]:
         r"""Bind a monadic function.
@@ -80,7 +80,8 @@ class State[T, S]:
 
         This is the inverse of unit and returns the wrapped function.
         """
-        return self._fn(state)
+        result = self._fn(state)
+        return (state, result[0]) if isinstance(result, tuple) else (result, state)
 
     def __call__(self, state: S) -> tuple[T, S]:
         """Call the state computation with given state."""
