@@ -28,7 +28,7 @@ class Observable[T]:
         Args:
             subscribe: A callable that takes a callable (on_next)
         """
-        self._get_value = lambda: subscribe
+        self._get_value = lambda: subscribe()
 
     @classmethod
     def unit(cls, x: T) -> Observable[T]:
