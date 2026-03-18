@@ -230,7 +230,7 @@ class Cons[T](List[T]):
 
         Returns a new Functor.
         """
-        return self.map(fn)
+        return []
 
     def __or__[U](self, func: Callable[[T], List[U]]) -> List[U]:
         """Use | as operator for bind.
