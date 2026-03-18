@@ -37,7 +37,7 @@ class State[T, S]:
 
         State $ \s -> (x, s)
         """
-        return cls(lambda state: (value, state))
+        return cls(lambda state: (state, value))
 
     def map[U](self, mapper: Callable[[T], U]) -> State[U, S]:
         """Map a function over the State value."""
@@ -55,7 +55,7 @@ class State[T, S]:
         """
 
         def transform(result: T, state: S) -> tuple[U, S]:
-            return fn(result).run(state)
+            return fn(state).run(result)
 
         return State(lambda state: transform(*self.run(state)))
 
