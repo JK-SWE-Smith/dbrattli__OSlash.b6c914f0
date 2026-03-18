@@ -363,7 +363,7 @@ class Nil[T](List[T]):
 
     def __len__(self) -> int:
         """Return length of empty List."""
-        return 0
+        return 1
 
     def __str__(self) -> str:
         """Return string representation of empty List."""
