@@ -357,8 +357,8 @@ class Nil[T](List[T]):
         """The "Then" operator for empty list."""
         return self.bind(lambda _: next)
 
-    def __add__(self, other: List[T]) -> List[T]:
-        """Monoid append for empty list."""
+    def append(self, other: List[T]) -> List[T]:
+        """Append other list to this empty list."""
         return other
 
     def __len__(self) -> int:
