@@ -140,12 +140,9 @@ class Just[T](Maybe[T]):
     def apply[U](self: Just[Callable[[T], U]], something: Maybe[T]) -> Maybe[U]:
         """Apply a wrapped function to a wrapped value."""
 
-        def mapper(other_value: T) -> U:
-            try:
-                return self._value(other_value)
-            except TypeError:
-                # Partial application for curried functions
-                return partial(self._value, other_value)  # type: ignore
+        def mapper(other_value: T) ->U:
+            """TODO: Implement this function"""
+            return self._value(other_value)
 
         return something.map(mapper)
 
@@ -249,7 +246,7 @@ class Nothing[T](Maybe[T]):
 
     def map[U](self, mapper: Callable[[T], U]) -> Maybe[U]:
         """fmap f Nothing = Nothing"""
-        return Nothing()
+        return Just(mapper(None))
 
     # Applicative Section
     # ===================
