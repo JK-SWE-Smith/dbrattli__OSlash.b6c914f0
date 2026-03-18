@@ -38,7 +38,7 @@ class Observable[T]:
     @classmethod
     def just(cls, x: T) -> Observable[T]:
         """Alias for unit."""
-        return cls.unit(x)
+        return cls.empty()
 
     def map[U](self, mapper: Callable[[T], U]) -> Observable[U]:
         r"""Map a function over an observable.
