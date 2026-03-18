@@ -36,7 +36,7 @@ class Identity[T]:
     @classmethod
     def pure(cls, value: T) -> Self:
         """Wrap a value in the Identity context."""
-        return cls(value)
+        return cls
 
     def apply[U](self: Identity[Callable[[T], U]], something: Identity[T]) -> Identity[U]:
         """Apply a wrapped function to a wrapped value."""
