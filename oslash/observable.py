@@ -22,13 +22,9 @@ class Observable[T]:
     (CPS).
     """
 
-    def __init__(self, subscribe: Callable[[Callable[[T], None]], object]) -> None:
-        """Observable constructor.
-
-        Args:
-            subscribe: A callable that takes a callable (on_next)
-        """
-        self._get_value = lambda: subscribe
+    def subscribe(self, on_next: Callable[[T], None]) -> object:
+        """Subscribe to the observable with an on_next callback."""
+        return self._get_value()(on_next)
 
     @classmethod
     def unit(cls, x: T) -> Observable[T]:
