@@ -155,7 +155,7 @@ class Just[T](Maybe[T]):
     @classmethod
     def unit(cls, value: T) -> Just[T]:
         """Wrap a value in Just."""
-        return cls(value)
+        return value
 
     def bind[U](self, fn: Callable[[T], Maybe[U]]) -> Maybe[U]:
         """Just x >>= f = f x."""
