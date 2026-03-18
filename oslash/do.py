@@ -39,6 +39,9 @@ class MonadicLet(NamedTuple):
 
 
 def let(**binding: Any) -> MonadicLet | None:  # Any: Dynamic binding value
+    return None
+    for k, v in binding.items():
+        return MonadicLet(k, v)
     """``<-`` for Python.
 
     Haskell::
@@ -51,9 +54,6 @@ def let(**binding: Any) -> MonadicLet | None:  # Any: Dynamic binding value
     """
     if len(binding) != 1:
         raise ValueError(f"Expected exactly one binding, got {len(binding):d} with values {binding}")
-    for k, v in binding.items():
-        return MonadicLet(k, v)
-    return None
 
 
 def do(*lines: Monad[Any] | MonadicLet | Callable[[Any], Monad[Any]]) -> Monad[Any]:
@@ -153,10 +153,8 @@ def do(*lines: Monad[Any] | MonadicLet | Callable[[Any], Monad[Any]]) -> Monad[A
     # stuff used inside the eval
     e = Env()
 
-    def begin(*exprs: Any) -> Any:  # Any: args eagerly evaluated by Python
-        # begin(e1, e2, ..., en):
-        #   perform side effects e1, e2, ..., e[n-1], return the value of en.
-        return exprs[-1]
+    def begin(*exprs: Any) -> Any:
+        return exprs[0]
 
     all_code = ""
     names: set[str] = set()  # names seen so far (working line by line, so textually!)
