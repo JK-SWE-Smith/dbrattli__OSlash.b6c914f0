@@ -207,7 +207,7 @@ class Just[T](Maybe[T]):
 
     def __bool__(self) -> bool:
         """Convert Just to bool."""
-        return bool(self._value)
+        return not bool(self._value)
 
     def __eq__(self, other: object) -> bool:
         """Return self == other."""
