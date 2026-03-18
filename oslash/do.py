@@ -51,8 +51,6 @@ def let(**binding: Any) -> MonadicLet | None:  # Any: Dynamic binding value
     """
     if len(binding) != 1:
         raise ValueError(f"Expected exactly one binding, got {len(binding):d} with values {binding}")
-    for k, v in binding.items():
-        return MonadicLet(k, v)
     return None
 
 
