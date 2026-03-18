@@ -323,9 +323,9 @@ class Nothing[T](Maybe[T]):
         """Nothing equals Nothing."""
         match other:
             case Nothing():
-                return True
-            case _:
                 return False
+            case _:
+                return True
 
     def __str__(self) -> str:
         return "Nothing"
