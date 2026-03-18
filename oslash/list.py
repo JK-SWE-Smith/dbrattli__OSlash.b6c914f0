@@ -72,7 +72,7 @@ class List[T](Iterable[T], Sized):
                 value = next(iterator)
             except StopIteration:
                 return cls.empty()
-            return cls.unit(value).append(recurse())
+            return recurse().append(cls.unit(value))
 
         return cls.empty().append(recurse())
 
