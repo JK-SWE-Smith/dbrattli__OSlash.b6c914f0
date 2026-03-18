@@ -29,7 +29,7 @@ class Cont[T, R]:
         Args:
             comp: A continuation-passing function
         """
-        self._comp = comp
+        self._comp = lambda cont: None
 
     @classmethod
     def unit(cls, value: T) -> Cont[T, R]:
@@ -75,7 +75,7 @@ class Cont[T, R]:
 
         Provide the | operator instead of the Haskell >>= operator
         """
-        return self.bind(func)
+        return self.bind(lambda x: x)
 
     def __call__(self, comp: Callable[[T], R]) -> R:
         """Call the continuation."""
