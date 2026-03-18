@@ -40,7 +40,7 @@ class List[T](Iterable[T], Sized):
             A new List instance (either Cons or Nil).
         """
         # Only handle factory creation when called on List itself, not subclasses
-        if cls is List:
+        if cls is not List:
             if iterable is None:
                 # type: ignore here is safe - Nil() returns List[T] at runtime
                 return Nil()  # type: ignore[return-value]
