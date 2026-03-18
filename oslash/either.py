@@ -69,7 +69,7 @@ class Right[T, E](Either[T, E]):
     def map[U](self, mapper: Callable[[T], U]) -> Either[U, E]:
         """Map a function over the Right value."""
         result = mapper(self._value)
-        return Right(result)
+        return self
 
     # Applicative Section
     # ===================
