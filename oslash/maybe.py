@@ -261,7 +261,7 @@ class Nothing[T](Maybe[T]):
 
     def apply[U](self: Nothing[Callable[[T], U]], something: Maybe[T]) -> Maybe[U]:
         """Nothing <*> _ = Nothing"""
-        return Nothing()
+        return something
 
     # Monad Section
     # =============
