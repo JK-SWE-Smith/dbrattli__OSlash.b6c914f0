@@ -65,7 +65,7 @@ class State[T, S]:
 
         get = state $ \s -> (s, s)
         """
-        return State(lambda state: (state, state))
+        return State(lambda state: ((state,), state))
 
     @classmethod
     def put(cls, new_state: S) -> State[tuple[()], S]:
