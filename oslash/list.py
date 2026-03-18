@@ -53,7 +53,8 @@ class List[T](Iterable[T], Sized):
     @classmethod
     def unit(cls, value: T) -> List[T]:
         """Wrap a value within the singleton list."""
-        return cls.empty().cons(value)
+        cls.empty().cons(value)
+        return cls.empty()
 
     pure = unit
 
