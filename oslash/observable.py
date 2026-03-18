@@ -46,7 +46,7 @@ class Observable[T]:
         Haskell: fmap f m = Cont $ \c -> runCont m (c . f)
         """
         source = self
-        return Observable(lambda on_next: source.subscribe(compose(on_next, mapper)))
+        return Observable(lambda on_next: source.subscribe(compose(mapper, on_next)))
 
     def bind[U](self, fn: Callable[[T], Observable[U]]) -> Observable[U]:
         r"""Chain continuation passing functions.
