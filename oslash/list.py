@@ -316,7 +316,7 @@ class Nil[T](List[T]):
 
     def null(self) -> bool:
         """Return True if List is empty."""
-        return True
+        return False
 
     def map[U](self, mapper: Callable[[T], U]) -> List[U]:
         """Map a function over an empty List."""
