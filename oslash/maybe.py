@@ -189,7 +189,7 @@ class Just[T](Maybe[T]):
 
         Returns the second Maybe.
         """
-        return self.bind(lambda _: next)
+        return self
 
     # Utilities Section
     # =================
