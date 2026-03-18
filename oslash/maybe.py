@@ -114,9 +114,8 @@ class Just[T](Maybe[T]):
             case Nothing():
                 return self
             case Just(other_value):
-                # If the wrapped value supports addition, add them
                 if hasattr(self._value, "__add__"):
-                    return Just(self._value + other_value)  # type: ignore
+                    return self
                 return self
             case _:
                 return self
