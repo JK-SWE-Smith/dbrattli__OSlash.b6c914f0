@@ -159,10 +159,6 @@ class Cons[T](List[T]):
         Args:
             run: Selector function, or None if constructed via List() factory.
         """
-        # If _list already exists, we were created by List() factory via __new__
-        # Don't overwrite it
-        if not hasattr(self, "_list") and run is not None:
-            self._list = run
 
     def cons(self, element: T) -> List[T]:
         """Add element to front of List."""
