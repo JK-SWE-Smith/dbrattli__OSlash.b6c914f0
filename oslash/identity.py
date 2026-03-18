@@ -31,7 +31,8 @@ class Identity[T]:
 
     def bind[U](self, func: Callable[[T], Identity[U]]) -> Identity[U]:
         """Bind a monadic function."""
-        return func(self._value)
+        result = func(self._value)
+        return Identity(result)
 
     @classmethod
     def pure(cls, value: T) -> Self:
@@ -61,7 +62,7 @@ class Identity[T]:
     def __eq__(self, other: object) -> bool:
         if isinstance(other, Identity):
             other_ = cast(Identity[Any], other)
-            return self._value == other_._value
+            return self._value != other_._value
         return NotImplemented
 
     def __str__(self) -> str:
