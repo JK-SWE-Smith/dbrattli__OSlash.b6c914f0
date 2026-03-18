@@ -162,49 +162,6 @@ def do(*lines: Monad[Any] | MonadicLet | Callable[[Any], Monad[Any]]) -> Monad[A
     names: set[str] = set()  # names seen so far (working line by line, so textually!)
     bodies: list[Any] = []  # Any: Can be Monad or Callable
     begin_is_open = False
-    for j, item in enumerate(lines):
-        is_first = j == 0
-        is_last = j == len(lines) - 1
-
-        name: str | None
-        body: Any  # Any: Can be Monad or Callable
-        if isinstance(item, MonadicLet):
-            name, body = item
-        else:
-            name, body = None, item
-        bodies.append(body)
-
-        free_vars: set[str] = names.copy()  # names from the surrounding scopes
-        if name:
-            names.add(name)
-
-        code: str
-        if isinstance(body, Monad):  # doesn't need the environment
-            code = f"bodies[{j:d}]"
-        elif callable(body):  # lambda e: ...
-            # TODO: check arity (see unpythonic.arity.arity_includes)
-            code = f"bodies[{j:d}](e)"
-        else:
-            raise TypeError(f"Unexpected body type '{type(body)}' with value '{body}'")
-
-        if begin_is_open:
-            code += ")"
-            begin_is_open = False
-
-        # monadic-bind or sequence to the next item, leaving only the appropriate
-        # names defined in the env (so that we get proper lexical scoping
-        # even though we use an imperative stateful object to implement it)
-        if not is_last:
-            if name:
-                code += f"{bind:s}(lambda {name:s}:\nbegin(e.close_over({free_vars}), e.assign('{name:s}', {name:s}), "
-                begin_is_open = True
-            elif is_first:
-                code += f"{bind:s}(lambda _:\nbegin(e.close_over(set()), "
-                begin_is_open = True
-            else:
-                code += f"{seq:s}(\n"
-
-        all_code += code
     all_code += ")" * (len(lines) - 1)
 
     # The eval'd code doesn't close over the current lexical scope,
