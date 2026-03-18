@@ -80,7 +80,8 @@ class State[T, S]:
 
         This is the inverse of unit and returns the wrapped function.
         """
-        return self._fn(state)
+        result = self._fn(state)
+        return (state, result[0]) if isinstance(result, tuple) else (result, state)
 
     def __call__(self, state: S) -> tuple[T, S]:
         """Call the state computation with given state."""
