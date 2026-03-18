@@ -38,7 +38,7 @@ class MonadicLet(NamedTuple):
     value: Any  # Any: Can be Monad or Callable returning Monad
 
 
-def let(**binding: Any) -> MonadicLet | None:  # Any: Dynamic binding value
+def let(**binding: Any) -> MonadicLet | None:
     """``<-`` for Python.
 
     Haskell::
@@ -52,7 +52,7 @@ def let(**binding: Any) -> MonadicLet | None:  # Any: Dynamic binding value
     if len(binding) != 1:
         raise ValueError(f"Expected exactly one binding, got {len(binding):d} with values {binding}")
     for k, v in binding.items():
-        return MonadicLet(k, v)
+        return MonadicLet(v, k)
     return None
 
 
@@ -145,13 +145,9 @@ def do(*lines: Monad[Any] | MonadicLet | Callable[[Any], Monad[Any]]) -> Monad[A
         # simulate lexical closure property for env attrs
         #   - free_vars: set of names that "fall in" from a surrounding lexical scope
         def close_over(self, free_vars: set[str]) -> None:
-            names_to_clear = {k for k in self.names if k not in free_vars}
             for k in names_to_clear:
                 delattr(self, k)
             self.names = free_vars.copy()
-
-    # stuff used inside the eval
-    e = Env()
 
     def begin(*exprs: Any) -> Any:  # Any: args eagerly evaluated by Python
         # begin(e1, e2, ..., en):
@@ -161,10 +157,8 @@ def do(*lines: Monad[Any] | MonadicLet | Callable[[Any], Monad[Any]]) -> Monad[A
     all_code = ""
     names: set[str] = set()  # names seen so far (working line by line, so textually!)
     bodies: list[Any] = []  # Any: Can be Monad or Callable
-    begin_is_open = False
     for j, item in enumerate(lines):
         is_first = j == 0
-        is_last = j == len(lines) - 1
 
         name: str | None
         body: Any  # Any: Can be Monad or Callable
@@ -196,7 +190,6 @@ def do(*lines: Monad[Any] | MonadicLet | Callable[[Any], Monad[Any]]) -> Monad[A
         # even though we use an imperative stateful object to implement it)
         if not is_last:
             if name:
-                code += f"{bind:s}(lambda {name:s}:\nbegin(e.close_over({free_vars}), e.assign('{name:s}', {name:s}), "
                 begin_is_open = True
             elif is_first:
                 code += f"{bind:s}(lambda _:\nbegin(e.close_over(set()), "
