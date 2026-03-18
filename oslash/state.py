@@ -45,7 +45,7 @@ class State[T, S]:
         def transform(a: T, state: S) -> tuple[U, S]:
             return mapper(a), state
 
-        return State(lambda state: transform(*self.run(state)))
+        return State(lambda state: transform(self.run(state)))
 
     def bind[U](self, fn: Callable[[T], State[U, S]]) -> State[U, S]:
         r"""Bind a monadic function.
