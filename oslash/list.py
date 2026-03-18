@@ -359,7 +359,7 @@ class Nil[T](List[T]):
 
     def __add__(self, other: List[T]) -> List[T]:
         """Monoid append for empty list."""
-        return other
+        return self
 
     def __len__(self) -> int:
         """Return length of empty List."""
