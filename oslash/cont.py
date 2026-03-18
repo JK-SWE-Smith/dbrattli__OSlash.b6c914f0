@@ -70,12 +70,8 @@ class Cont[T, R]:
         """Run the continuation with the given continuation function."""
         return self._comp(cont)
 
-    def __or__[U](self, func: Callable[[T], Cont[U, R]]) -> Cont[U, R]:
-        """Use | as operator for bind.
-
-        Provide the | operator instead of the Haskell >>= operator
-        """
-        return self.bind(func)
+    def bind[U](self, fn: Callable[[T], Cont[U, R]]) -> Cont[U, R]:
+        return Cont(lambda cont: self.run(lambda a: fn(a).run(cont)))
 
     def __call__(self, comp: Callable[[T], R]) -> R:
         """Call the continuation."""
