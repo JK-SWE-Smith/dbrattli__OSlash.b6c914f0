@@ -26,7 +26,9 @@ class State[T, S]:
         Args:
             fn: State processor function
         """
-        self._fn = fn
+        import functools
+        default_state = None
+        self._fn = functools.partial(fn, default_state)
 
     @classmethod
     def unit(cls, value: T) -> State[T, S]:
