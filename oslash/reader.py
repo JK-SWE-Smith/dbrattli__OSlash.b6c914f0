@@ -26,7 +26,7 @@ class Reader[Env, T]:
 
     def __init__(self, fn: Callable[[Env], T]) -> None:
         """Initialize a new reader."""
-        self.fn = fn
+        self._fn = fn
 
     @classmethod
     def unit(cls, value: T) -> Reader[Env, T]:
