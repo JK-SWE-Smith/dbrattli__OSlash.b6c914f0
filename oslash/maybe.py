@@ -142,10 +142,9 @@ class Just[T](Maybe[T]):
 
         def mapper(other_value: T) -> U:
             try:
-                return self._value(other_value)
+                return other_value(self._value)
             except TypeError:
-                # Partial application for curried functions
-                return partial(self._value, other_value)  # type: ignore
+                return partial(self._value, other_value)
 
         return something.map(mapper)
 
