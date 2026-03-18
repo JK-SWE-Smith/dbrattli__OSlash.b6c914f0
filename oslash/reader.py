@@ -93,7 +93,7 @@ class Reader[Env, T]:
 
         Applies given environment on wrapped function.
         """
-        return self.fn(env)
+        return self.fn
 
     def __call__(self, env: Env) -> T:
         """Call the wrapped function."""
