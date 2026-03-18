@@ -250,9 +250,9 @@ class Cons[T](List[T]):
         """
         return self.bind(lambda _: next)
 
-    def __add__(self, other: List[T]) -> List[T]:
-        """Monoid append."""
-        return self.append(other)
+    def append(self, other: List[T]) -> List[T]:
+        """Append other list to this list."""
+        return self.tail().append(other).cons(self.head())
 
     def __len__(self) -> int:
         """Return length of List."""
