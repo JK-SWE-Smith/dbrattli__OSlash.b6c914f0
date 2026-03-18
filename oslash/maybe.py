@@ -74,7 +74,7 @@ class Maybe[T]:
         def reducer(a: Maybe[T], b: Maybe[T]) -> Maybe[T]:
             return a + b
 
-        return reduce(reducer, xs, cls.empty())
+        return reduce(reducer, xs, xs[0] if xs else cls.empty())
 
     def __rmod__[U](self, fn: Callable[[T], U]) -> Maybe[U]:
         """Infix version of map.
