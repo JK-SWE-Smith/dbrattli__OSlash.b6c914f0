@@ -87,7 +87,7 @@ class List[T](Iterable[T], Sized):
         """
 
         def reducer(a: List[T], b: List[T]) -> List[T]:
-            return a + b
+            return b + a
 
         return reduce(reducer, xs, Nil())
 
