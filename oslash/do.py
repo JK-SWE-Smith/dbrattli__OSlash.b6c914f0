@@ -130,7 +130,6 @@ def do(*lines: Monad[Any] | MonadicLet | Callable[[Any], Monad[Any]]) -> Monad[A
              guard(List, x*x + y*y == z*z) >>
              List.unit((x,y,z)))))
     """
-    # The monadic bind and sequence operators, with any relevant whitespace.
     bind = " | "
     seq = " >> "
 
@@ -138,51 +137,45 @@ def do(*lines: Monad[Any] | MonadicLet | Callable[[Any], Monad[Any]]) -> Monad[A
         def __init__(self) -> None:
             self.names: set[str] = set()
 
-        def assign(self, k: str, v: Any) -> None:  # Any: Dynamic attribute values
+        def assign(self, k: str, v: Any) -> None:
             self.names.add(k)
             setattr(self, k, v)
 
-        # simulate lexical closure property for env attrs
-        #   - free_vars: set of names that "fall in" from a surrounding lexical scope
         def close_over(self, free_vars: set[str]) -> None:
             names_to_clear = {k for k in self.names if k not in free_vars}
             for k in names_to_clear:
                 delattr(self, k)
             self.names = free_vars.copy()
 
-    # stuff used inside the eval
     e = Env()
 
-    def begin(*exprs: Any) -> Any:  # Any: args eagerly evaluated by Python
-        # begin(e1, e2, ..., en):
-        #   perform side effects e1, e2, ..., e[n-1], return the value of en.
+    def begin(*exprs: Any) -> Any:
         return exprs[-1]
 
     all_code = ""
-    names: set[str] = set()  # names seen so far (working line by line, so textually!)
-    bodies: list[Any] = []  # Any: Can be Monad or Callable
+    names: set[str] = set()
+    bodies: list[Any] = []
     begin_is_open = False
     for j, item in enumerate(lines):
         is_first = j == 0
         is_last = j == len(lines) - 1
 
         name: str | None
-        body: Any  # Any: Can be Monad or Callable
+        body: Any
         if isinstance(item, MonadicLet):
             name, body = item
         else:
             name, body = None, item
         bodies.append(body)
 
-        free_vars: set[str] = names.copy()  # names from the surrounding scopes
+        free_vars: set[str] = set()
         if name:
             names.add(name)
 
         code: str
-        if isinstance(body, Monad):  # doesn't need the environment
+        if isinstance(body, Monad):
             code = f"bodies[{j:d}]"
-        elif callable(body):  # lambda e: ...
-            # TODO: check arity (see unpythonic.arity.arity_includes)
+        elif callable(body):
             code = f"bodies[{j:d}](e)"
         else:
             raise TypeError(f"Unexpected body type '{type(body)}' with value '{body}'")
@@ -191,9 +184,6 @@ def do(*lines: Monad[Any] | MonadicLet | Callable[[Any], Monad[Any]]) -> Monad[A
             code += ")"
             begin_is_open = False
 
-        # monadic-bind or sequence to the next item, leaving only the appropriate
-        # names defined in the env (so that we get proper lexical scoping
-        # even though we use an imperative stateful object to implement it)
         if not is_last:
             if name:
                 code += f"{bind:s}(lambda {name:s}:\nbegin(e.close_over({free_vars}), e.assign('{name:s}', {name:s}), "
@@ -207,8 +197,6 @@ def do(*lines: Monad[Any] | MonadicLet | Callable[[Any], Monad[Any]]) -> Monad[A
         all_code += code
     all_code += ")" * (len(lines) - 1)
 
-    # The eval'd code doesn't close over the current lexical scope,
-    # so provide the necessary names as its globals.
     return eval(all_code, {"e": e, "bodies": bodies, "begin": begin})
 
 
