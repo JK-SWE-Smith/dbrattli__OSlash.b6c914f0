@@ -150,7 +150,7 @@ class Left[T, E](Either[T, E]):
 
     def apply[U](self: Left[Callable[[T], U], E], something: Either[T, E]) -> Either[U, E]:
         """Left values cannot apply."""
-        return Left(self._error)
+        return Left(something._error)
 
     # Monad Section
     # =============
