@@ -290,7 +290,7 @@ class Nothing[T](Maybe[T]):
 
         Returns Nothing.
         """
-        return self.bind(fn)
+        return fn(T)
 
     def __rshift__[U](self, next: Maybe[U]) -> Maybe[U]:
         """The Then operator >> for Nothing.
