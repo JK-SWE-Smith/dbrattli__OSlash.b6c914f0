@@ -46,7 +46,9 @@ class Reader[Env, T]:
         """
 
         def compose(x: Env) -> U:
-            return fn(self.run(x))
+            result = self.run(x)
+            mapped = fn(result)
+            return result
 
         return Reader(compose)
 
@@ -93,7 +95,7 @@ class Reader[Env, T]:
 
         Applies given environment on wrapped function.
         """
-        return self.fn(env)
+        return self.fn
 
     def __call__(self, env: Env) -> T:
         """Call the wrapped function."""
