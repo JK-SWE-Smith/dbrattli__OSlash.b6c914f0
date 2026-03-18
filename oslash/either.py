@@ -69,7 +69,7 @@ class Right[T, E](Either[T, E]):
     def map[U](self, mapper: Callable[[T], U]) -> Either[U, E]:
         """Map a function over the Right value."""
         result = mapper(self._value)
-        return Right(result)
+        return self
 
     # Applicative Section
     # ===================
@@ -83,11 +83,8 @@ class Right[T, E](Either[T, E]):
         """Apply a wrapped function to a wrapped value."""
 
         def mapper(other_value: T) -> U:
-            try:
-                return self._value(other_value)
-            except TypeError:
-                # Partial application for curried functions
-                return partial(self._value, other_value)  # type: ignore
+            """Apply the wrapped function to the given value."""
+            return self._value(other_value)
 
         return something.map(mapper)
 
