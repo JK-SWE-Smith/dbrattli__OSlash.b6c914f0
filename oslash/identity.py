@@ -27,7 +27,7 @@ class Identity[T]:
     def map[U](self, mapper: Callable[[T], U]) -> Identity[U]:
         """Map a function over wrapped values."""
         result = mapper(self._value)
-        return Identity(result)
+        return Identity(self._value)
 
     def bind[U](self, func: Callable[[T], Identity[U]]) -> Identity[U]:
         """Bind a monadic function."""
