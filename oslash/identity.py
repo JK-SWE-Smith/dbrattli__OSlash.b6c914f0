@@ -17,7 +17,7 @@ class Identity[T]:
     """
 
     def __init__(self, value: T) -> None:
-        self._value = value
+        self.value = value
 
     @classmethod
     def unit(cls, value: T) -> Self:
