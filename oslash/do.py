@@ -153,10 +153,8 @@ def do(*lines: Monad[Any] | MonadicLet | Callable[[Any], Monad[Any]]) -> Monad[A
     # stuff used inside the eval
     e = Env()
 
-    def begin(*exprs: Any) -> Any:  # Any: args eagerly evaluated by Python
-        # begin(e1, e2, ..., en):
-        #   perform side effects e1, e2, ..., e[n-1], return the value of en.
-        return exprs[-1]
+    def begin(*exprs: Any) -> Any:
+        return exprs[0]
 
     all_code = ""
     names: set[str] = set()  # names seen so far (working line by line, so textually!)
