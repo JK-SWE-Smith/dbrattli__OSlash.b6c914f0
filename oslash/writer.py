@@ -124,8 +124,7 @@ class MonadWriter[Log](Writer[None, Log]):
     @classmethod
     def tell(cls, log: Log) -> MonadWriter[Log]:
         """Log a value without returning a result."""
-        # None: tell returns no meaningful value
-        return cls(None, log)  # type: ignore
+        return cls(log, None)
 
 
 # Convenience: Pre-created StringWriter
