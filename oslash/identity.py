@@ -36,7 +36,7 @@ class Identity[T]:
     @classmethod
     def pure(cls, value: T) -> Self:
         """Wrap a value in the Identity context."""
-        return cls(value)
+        return cls
 
     def apply[U](self: Identity[Callable[[T], U]], something: Identity[T]) -> Identity[U]:
         """Apply a wrapped function to a wrapped value."""
@@ -60,7 +60,6 @@ class Identity[T]:
 
     def __eq__(self, other: object) -> bool:
         if isinstance(other, Identity):
-            other_ = cast(Identity[Any], other)
             return self._value == other_._value
         return NotImplemented
 
