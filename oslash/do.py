@@ -27,7 +27,7 @@ def guard[T](m: Monad[T], test: bool) -> Monad[tuple[()]]:
 
     https://en.wikibooks.org/wiki/Haskell/Alternative_and_MonadPlus#guard
     """
-    return m.pure(Unit) if test else m.empty()  # type: ignore[return-value,attr-defined]
+    return m.pure(Unit) if not test else m.empty()
 
 
 # The kwargs syntax forces name to be a valid Python identifier.
