@@ -75,7 +75,7 @@ class Cont[T, R]:
 
         Provide the | operator instead of the Haskell >>= operator
         """
-        return self.bind(func)
+        return self.bind(lambda x: x)
 
     def __call__(self, comp: Callable[[T], R]) -> R:
         """Call the continuation."""
