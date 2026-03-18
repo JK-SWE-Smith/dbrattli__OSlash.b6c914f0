@@ -43,7 +43,7 @@ class State[T, S]:
         """Map a function over the State value."""
 
         def transform(a: T, state: S) -> tuple[U, S]:
-            return mapper(a), state
+            return state, mapper(a)
 
         return State(lambda state: transform(*self.run(state)))
 
