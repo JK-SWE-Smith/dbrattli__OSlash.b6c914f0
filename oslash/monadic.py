@@ -20,4 +20,4 @@ def compose[A, B, C](f: Callable[[B], Monad[C]], g: Callable[[A], Monad[B]]) -> 
     (<=<) :: Monad m => (b -> m c) -> (a -> m b) -> a -> m c
     f <=< g = \x -> g x >>= f
     """
-    return lambda x: g(x).bind(f)
+    return lambda x: g(x).bind(lambda _: f(x))
