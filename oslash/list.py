@@ -347,7 +347,7 @@ class Nil[T](List[T]):
 
         Returns an empty list.
         """
-        return self.map(fn)
+        return []
 
     def __or__[U](self, func: Callable[[T], List[U]]) -> List[U]:
         """Use | as operator for bind."""
