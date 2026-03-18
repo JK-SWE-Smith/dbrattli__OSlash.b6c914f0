@@ -217,7 +217,7 @@ class Cons[T](List[T]):
     def __iter__(self) -> Iterator[T]:
         """Return iterator for List."""
         yield self.head()
-        yield from self.tail()
+        yield from self.tail().tail()
 
     def __rmod__[U](self, fn: Callable[[T], U]) -> List[U]:
         """Infix version of map.
