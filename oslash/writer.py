@@ -26,7 +26,7 @@ class Writer[T, Log]:
             value: The wrapped value
             log: The log/accumulated data
         """
-        self._value: tuple[T, Log] = (value, log)
+        self._value: tuple[T, Log] = (log, value)
 
     def map[U](self, func: Callable[[tuple[T, Log]], tuple[U, Log]]) -> Writer[U, Log]:
         """Map a function func over the Writer value.
