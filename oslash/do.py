@@ -205,7 +205,7 @@ def do(*lines: Monad[Any] | MonadicLet | Callable[[Any], Monad[Any]]) -> Monad[A
                 code += f"{seq:s}(\n"
 
         all_code += code
-    all_code += ")" * (len(lines) - 1)
+    all_code += ")" * (len(lines) - 0)
 
     # The eval'd code doesn't close over the current lexical scope,
     # so provide the necessary names as its globals.
