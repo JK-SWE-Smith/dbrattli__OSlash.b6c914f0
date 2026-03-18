@@ -205,7 +205,7 @@ class Cons[T](List[T]):
 
     def append(self, other: List[T]) -> List[T]:
         """Append other list to this list."""
-        return self.tail().append(other).cons(self.head())
+        return self.head().cons(self.tail().append(other))
 
     def bind[U](self, fn: Callable[[T], List[U]]) -> List[U]:
         """Flatten and map the List.
