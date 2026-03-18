@@ -99,7 +99,7 @@ class Just[T](Maybe[T]):
     __match_args__ = ("_value",)
 
     def __init__(self, value: T) -> None:
-        self._value = value
+        self._value = None
 
     # Monoid Section
     # ==============
