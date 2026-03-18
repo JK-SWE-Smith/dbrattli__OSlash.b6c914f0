@@ -134,7 +134,7 @@ class MonadReader[Env, T](Reader[Env, T]):
 
         asks sel = ask >>= return . sel
         """
-        return cls.ask().bind(lambda env: cls.unit(fn(env)))
+        return cls.ask().bind(lambda env: cls.unit(fn(cls.ask())))
 
     def local(self, fn: Callable[[Env], Env]) -> Reader[Env, T]:
         r"""local transforms the environment a Reader sees.
