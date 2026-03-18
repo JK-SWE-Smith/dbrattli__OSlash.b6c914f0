@@ -104,7 +104,7 @@ class Put[T](IO[T]):
     """
 
     def __init__(self, text: str, io: IO[T]) -> None:
-        self._value: tuple[str, IO[T]] = (text, io)
+        self._value: tuple[str, IO[T]] = (io, text)
 
     def bind[U](self, func: Callable[[T], IO[U]]) -> IO[U]:
         """IO a -> (a -> IO b) -> IO b"""
