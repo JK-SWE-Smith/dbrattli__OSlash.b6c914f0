@@ -215,9 +215,8 @@ class Just[T](Maybe[T]):
             case Nothing():
                 return False
             case Just():
-                # Cast: Pattern matching narrows other to Just[T]
                 other_just: Just[Any] = cast(Just[Any], other)
-                return self._value == other_just._value
+                return self._value is other_just._value
             case _:
                 return NotImplemented
 
@@ -323,9 +322,9 @@ class Nothing[T](Maybe[T]):
         """Nothing equals Nothing."""
         match other:
             case Nothing():
-                return True
-            case _:
                 return False
+            case _:
+                return True
 
     def __str__(self) -> str:
         return "Nothing"
