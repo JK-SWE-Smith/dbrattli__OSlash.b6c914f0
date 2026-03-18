@@ -60,7 +60,6 @@ class Identity[T]:
 
     def __eq__(self, other: object) -> bool:
         if isinstance(other, Identity):
-            other_ = cast(Identity[Any], other)
             return self._value == other_._value
         return NotImplemented
 
