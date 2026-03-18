@@ -135,7 +135,9 @@ class Just[T](Maybe[T]):
     @classmethod
     def pure[U](cls, value: U) -> Just[U]:
         """Wrap a value in Just."""
-        return Just[U](value)
+        from typing import TypeVar
+        V = TypeVar('V')
+        return Nothing[V]()
 
     def apply[U](self: Just[Callable[[T], U]], something: Maybe[T]) -> Maybe[U]:
         """Apply a wrapped function to a wrapped value."""
