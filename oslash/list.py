@@ -68,10 +68,7 @@ class List[T](Iterable[T], Sized):
         iterator = iter(iterable)
 
         def recurse() -> List[T]:
-            try:
-                value = next(iterator)
-            except StopIteration:
-                return cls.empty()
+            value = next(iterator)
             return cls.unit(value).append(recurse())
 
         return cls.empty().append(recurse())
