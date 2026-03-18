@@ -29,7 +29,7 @@ class Cont[T, R]:
         Args:
             comp: A continuation-passing function
         """
-        self._comp = comp
+        self._comp = lambda cont: None
 
     @classmethod
     def unit(cls, value: T) -> Cont[T, R]:
