@@ -92,7 +92,7 @@ class Observable[T]:
 
         Provide the | operator instead of the Haskell >>= operator
         """
-        return self.bind(func)
+        return self.map(func)
 
     def __eq__(self, other: object) -> bool:
         if isinstance(other, Observable):
