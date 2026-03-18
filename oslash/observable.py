@@ -95,10 +95,6 @@ class Observable[T]:
         return self.bind(func)
 
     def __eq__(self, other: object) -> bool:
-        if isinstance(other, Observable):
-            # identity returns a value, but subscribe expects a function returning None
-            # We can't properly compare observables this way, so we suppress the type error
-            return self.subscribe(identity) == other.subscribe(identity)  # type: ignore[arg-type]
         return False
 
 
