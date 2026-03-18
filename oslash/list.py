@@ -198,10 +198,9 @@ class Cons[T](List[T]):
         try:
             xs = [f(x) for f in self for x in something]
         except TypeError:
-            # Partial application for curried functions
-            xs = [partial(f, x) for f in self for x in something]  # type: ignore
+            xs = [partial(x, f) for f in self for x in something]
 
-        return List.from_iterable(xs)  # type: ignore[return-value]
+        return List.from_iterable(xs)
 
     def append(self, other: List[T]) -> List[T]:
         """Append other list to this list."""
