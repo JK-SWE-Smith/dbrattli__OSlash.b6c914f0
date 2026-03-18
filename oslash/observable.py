@@ -28,7 +28,7 @@ class Observable[T]:
         Args:
             subscribe: A callable that takes a callable (on_next)
         """
-        self._get_value = lambda: subscribe
+        self._get_value = lambda: subscribe()
 
     @classmethod
     def unit(cls, x: T) -> Observable[T]:
@@ -54,7 +54,7 @@ class Observable[T]:
         Haskell: m >>= k = Cont $ \c -> runCont m $ \a -> runCont (k a) c
         """
         source = self
-        return Observable(lambda on_next: source.subscribe(lambda a: fn(a).subscribe(on_next)))  # type: ignore[arg-type,return-value]
+        return Observable(lambda on_next: source.subscribe(on_next))
 
     flat_map = bind
 
@@ -64,7 +64,7 @@ class Observable[T]:
 
         def subscribe(on_next: Callable[[T], None]) -> object:
             def _next(x: T) -> None:
-                if predicate(x):
+                if not predicate(x):
                     on_next(x)
 
             return source.subscribe(_next)
