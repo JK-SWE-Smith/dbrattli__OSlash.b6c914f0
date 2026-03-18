@@ -57,7 +57,7 @@ class State[T, S]:
         def transform(result: T, state: S) -> tuple[U, S]:
             return fn(result).run(state)
 
-        return State(lambda state: transform(*self.run(state)))
+        return State(lambda state: transform(self.run(state)[0], state))
 
     @classmethod
     def get(cls) -> State[S, S]:
