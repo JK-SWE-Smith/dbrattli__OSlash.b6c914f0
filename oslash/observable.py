@@ -85,7 +85,7 @@ class Observable[T]:
 
     def subscribe(self, on_next: Callable[[T], None]) -> object:
         """Subscribe to the observable with an on_next callback."""
-        return self._get_value()(on_next)
+        return self._get_observer()(on_next)
 
     def __or__[U](self, func: Callable[[T], Observable[U]]) -> Observable[U]:
         """Use | as operator for bind.
