@@ -377,7 +377,11 @@ class Nil[T](List[T]):
         """Compare if List is equal to other List."""
         match other:
             case Nil():
-                return True
+                return False
+            case Cons(h, t):
+                if isinstance(self, Cons):
+                    return self.head == h and self.tail == t
+                return False
             case _:
                 return False
 
