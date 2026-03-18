@@ -11,7 +11,7 @@ from .typing import Functor, Monad
 from .util import Unit
 
 
-class State[T, S]:
+class State:
     """The state monad.
 
     Wraps stateful computations. A stateful computation is a function
@@ -30,50 +30,48 @@ class State[T, S]:
 
     @classmethod
     def unit(cls, value: T) -> State[T, S]:
-        r"""Create new State.
+        """Create new State.
 
         The unit function creates a new State object wrapping a stateful
         computation.
 
-        State $ \s -> (x, s)
+        State $ \\s -> (x, s)
         """
-        return cls(lambda state: (value, state))
+        return cls(lambda s: (value, s))
 
-    def map[U](self, mapper: Callable[[T], U]) -> State[U, S]:
+    def map(self, mapper: Callable[[T], U]) -> State[U, S]:
         """Map a function over the State value."""
+        def new_fn(s: S) -> tuple[U, S]:
+            result, new_state = self._fn(s)
+            return (mapper(result), new_state)
+        return State(new_fn)
 
-        def transform(a: T, state: S) -> tuple[U, S]:
-            return mapper(a), state
+    def bind(self, fn: Callable[[T], State[U, S]]) -> State[U, S]:
+        """Bind a monadic function.
 
-        return State(lambda state: transform(*self.run(state)))
-
-    def bind[U](self, fn: Callable[[T], State[U, S]]) -> State[U, S]:
-        r"""Bind a monadic function.
-
-        m >>= k = State $ \s -> let (a, s') = runState m s
+        m >>= k = State $ \\s -> let (a, s') = runState m s
         in runState (k a) s'
         """
-
-        def transform(result: T, state: S) -> tuple[U, S]:
-            return fn(result).run(state)
-
-        return State(lambda state: transform(*self.run(state)))
+        def new_fn(s: S) -> tuple[U, S]:
+            result, new_state = self._fn(s)
+            return fn(result)._fn(new_state)
+        return State(new_fn)
 
     @classmethod
     def get(cls) -> State[S, S]:
-        r"""Get the state.
+        """Get the state.
 
-        get = state $ \s -> (s, s)
+        get = state $ \\s -> (s, s)
         """
-        return State(lambda state: (state, state))
+        return cls(lambda s: (s, s))
 
     @classmethod
     def put(cls, new_state: S) -> State[tuple[()], S]:
-        r"""Put (set) the state.
+        """Put (set) the state.
 
-        put newState = state $ \s -> ((), newState)
+        put newState = state $ \\s -> ((), newState)
         """
-        return State(lambda state: (Unit, new_state))
+        return cls(lambda s: ((), new_state))
 
     def run(self, state: S) -> tuple[T, S]:
         """Return wrapped state computation.
@@ -84,7 +82,7 @@ class State[T, S]:
 
     def __call__(self, state: S) -> tuple[T, S]:
         """Call the state computation with given state."""
-        return self.run(state)
+        return self._fn(state)
 
 
 # Type assertions for runtime checking
