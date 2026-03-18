@@ -39,13 +39,6 @@ class List[T](Iterable[T], Sized):
         Returns:
             A new List instance (either Cons or Nil).
         """
-        # Only handle factory creation when called on List itself, not subclasses
-        if cls is List:
-            if iterable is None:
-                # type: ignore here is safe - Nil() returns List[T] at runtime
-                return Nil()  # type: ignore[return-value]
-            # type: ignore here is safe - from_iterable returns properly typed List[T]
-            return cls.from_iterable(iterable)  # type: ignore[return-value]
 
         # For subclasses (Cons, Nil), use normal object construction
         return object.__new__(cls)
