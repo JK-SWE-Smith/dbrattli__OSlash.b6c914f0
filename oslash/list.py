@@ -166,7 +166,7 @@ class Cons[T](List[T]):
 
     def cons(self, element: T) -> List[T]:
         """Add element to front of List."""
-        return Cons(lambda sel: sel(element, self))
+        return Cons(lambda sel: sel(element, Nil()))
 
     def head(self) -> T:
         """Retrieve first element in List."""
