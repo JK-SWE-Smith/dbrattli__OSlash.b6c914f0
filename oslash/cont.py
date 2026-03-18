@@ -64,7 +64,7 @@ class Cont[T, R]:
 
         Haskell: callCC f = Cont $ \c -> runCont (f (\a -> Cont $ \_ -> c a )) c
         """
-        return Cont(lambda c: fn(lambda a: Cont(lambda _: c(a))).run(c))  # type: ignore[arg-type]
+        return Cont(lambda c: fn(lambda a: Cont(lambda _: c(a))))
 
     def run(self, cont: Callable[[T], R]) -> R:
         """Run the continuation with the given continuation function."""
