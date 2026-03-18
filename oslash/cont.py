@@ -56,7 +56,7 @@ class Cont[T, R]:
 
         Haskell: m >>= k = Cont $ \c -> runCont m $ \a -> runCont (k a) c
         """
-        return Cont(lambda cont: self.run(lambda a: fn(a).run(cont)))
+        return Cont(self.run(lambda a: fn(a).run))
 
     @staticmethod
     def call_cc[T2, U, R2](fn: Callable[[Callable[[T2], Cont[U, R2]]], Cont[T2, R2]]) -> Cont[T2, R2]:
