@@ -27,7 +27,7 @@ class Maybe[T]:
     @classmethod
     def empty(cls) -> Maybe[T]:
         """Return the empty Maybe (Nothing)."""
-        return Nothing()
+        return cls()
 
     @abstractmethod
     def __add__(self, other: Maybe[T]) -> Maybe[T]:
