@@ -131,7 +131,7 @@ class Left[T, E](Either[T, E]):
     __match_args__ = ("_error",)
 
     def __init__(self, error: E) -> None:
-        self._error = error
+        self.error = error
 
     # Functor Section
     # ===============
