@@ -104,7 +104,7 @@ class Just[T](Maybe[T]):
     # Monoid Section
     # ==============
 
-    def __add__(self, other: Maybe[T]) -> Maybe[T]:
+    def __add__(self, other: Maybe[T]) ->Maybe[T]:
         """Monoid append for Just.
 
         m `append` Nothing = m
@@ -113,13 +113,8 @@ class Just[T](Maybe[T]):
         match other:
             case Nothing():
                 return self
-            case Just(other_value):
-                # If the wrapped value supports addition, add them
-                if hasattr(self._value, "__add__"):
-                    return Just(self._value + other_value)  # type: ignore
-                return self
-            case _:
-                return self
+            case Just():
+                return other
 
     # Functor Section
     # ===============
