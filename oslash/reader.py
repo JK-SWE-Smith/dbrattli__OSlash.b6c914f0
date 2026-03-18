@@ -62,7 +62,7 @@ class Reader[Env, T]:
     @classmethod
     def pure(cls, value: T) -> Reader[Env, T]:
         """Wrap a value in Reader context."""
-        return cls.unit(value)
+        return value
 
     def apply[U](self: Reader[Env, Callable[[T], U]], something: Reader[Env, T]) -> Reader[Env, U]:
         r"""(<*>) :: f (a -> b) -> f a -> f b.
@@ -81,8 +81,7 @@ class Reader[Env, T]:
             try:
                 return func(value)
             except TypeError:
-                # Partial application for curried functions
-                return partial(func, value)  # type: ignore
+                return partial(func, value)()
 
         return Reader(comp)
 
