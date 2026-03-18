@@ -190,18 +190,8 @@ class Cons[T](List[T]):
         """Map a function over a List."""
         return self.tail().map(mapper).cons(mapper(self.head()))
 
-    def apply[U](self: Cons[Callable[[T], U]], something: List[T]) -> List[U]:
-        """Apply wrapped functions to wrapped values.
-
-        Haskell: fs <*> xs = [f x | f <- fs, x <- xs]
-        """
-        try:
-            xs = [f(x) for f in self for x in something]
-        except TypeError:
-            # Partial application for curried functions
-            xs = [partial(f, x) for f in self for x in something]  # type: ignore
-
-        return List.from_iterable(xs)  # type: ignore[return-value]
+    def bind[U](self, fn: Callable[[T], List[U]]) -> List[U]:
+        return List.concat(self.map(fn))
 
     def append(self, other: List[T]) -> List[T]:
         """Append other list to this list."""
