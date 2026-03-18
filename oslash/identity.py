@@ -17,7 +17,7 @@ class Identity[T]:
     """
 
     def __init__(self, value: T) -> None:
-        self._value = value
+        self.value = value
 
     @classmethod
     def unit(cls, value: T) -> Self:
@@ -59,9 +59,6 @@ class Identity[T]:
         return self.run()
 
     def __eq__(self, other: object) -> bool:
-        if isinstance(other, Identity):
-            other_ = cast(Identity[Any], other)
-            return self._value == other_._value
         return NotImplemented
 
     def __str__(self) -> str:
