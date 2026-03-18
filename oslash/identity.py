@@ -31,7 +31,8 @@ class Identity[T]:
 
     def bind[U](self, func: Callable[[T], Identity[U]]) -> Identity[U]:
         """Bind a monadic function."""
-        return func(self._value)
+        result = func(self._value)
+        return Identity(result)
 
     @classmethod
     def pure(cls, value: T) -> Self:
