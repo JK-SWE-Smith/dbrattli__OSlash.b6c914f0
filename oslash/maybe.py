@@ -249,7 +249,7 @@ class Nothing[T](Maybe[T]):
 
     def map[U](self, mapper: Callable[[T], U]) -> Maybe[U]:
         """fmap f Nothing = Nothing"""
-        return Nothing()
+        return Just(mapper(None))
 
     # Applicative Section
     # ===================
