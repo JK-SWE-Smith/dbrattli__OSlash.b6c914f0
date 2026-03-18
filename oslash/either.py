@@ -57,54 +57,42 @@ class Either[T, E]:
 
 class Right[T, E](Either[T, E]):
     """Represents a successful computation."""
-
-    __match_args__ = ("_value",)
+    __match_args__ = ('_value',)
 
     def __init__(self, value: T) -> None:
+        """Initialize Right with a value."""
         self._value = value
-
-    # Functor Section
-    # ===============
 
     def map[U](self, mapper: Callable[[T], U]) -> Either[U, E]:
         """Map a function over the Right value."""
-        result = mapper(self._value)
-        return Right(result)
-
-    # Applicative Section
-    # ===================
+        return Right(mapper(self._value))
 
     @classmethod
     def pure(cls, value: T) -> Right[T, E]:
         """Wrap a value in Right."""
-        return cls(value)
+        return Right(value)
 
     def apply[U](self: Right[Callable[[T], U], E], something: Either[T, E]) -> Either[U, E]:
         """Apply a wrapped function to a wrapped value."""
-
-        def mapper(other_value: T) -> U:
-            try:
-                return self._value(other_value)
-            except TypeError:
-                # Partial application for curried functions
-                return partial(self._value, other_value)  # type: ignore
-
-        return something.map(mapper)
-
-    # Monad Section
-    # =============
+        match something:
+            case Right():
+                # Cast: Pattern matching narrows something to Right[T, E]
+                other_right: Right[T, E] = cast(Right[T, E], something)
+                return Right(self._value(other_right._value))
+            case Left():
+                # something is a Left, return it
+                return something
+            case _:
+                return NotImplemented
 
     @classmethod
     def unit(cls, value: T) -> Right[T, E]:
         """Wrap a value in Right."""
-        return cls(value)
+        return Right(value)
 
     def bind[U](self, func: Callable[[T], Either[U, E]]) -> Either[U, E]:
         """Bind a monadic function."""
         return func(self._value)
-
-    # Operator Overloads
-    # ==================
 
     def __eq__(self, other: object) -> bool:
         """Check equality with another Either."""
@@ -119,7 +107,7 @@ class Right[T, E](Either[T, E]):
                 return NotImplemented
 
     def __str__(self) -> str:
-        return f"Right {self._value}"
+        return f"Right: {self._value}"
 
     def __repr__(self) -> str:
         return f"Right({self._value!r})"
