@@ -338,7 +338,7 @@ class Nil[T](List[T]):
 
     def __iter__(self) -> Iterator[T]:
         """Return iterator for empty List."""
-        return iter([])
+        return iter([self])
 
     def __rmod__[U](self, fn: Callable[[T], U]) -> List[U]:
         """Infix version of map for empty list.
