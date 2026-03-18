@@ -81,15 +81,13 @@ class Right[T, E](Either[T, E]):
 
     def apply[U](self: Right[Callable[[T], U], E], something: Either[T, E]) -> Either[U, E]:
         """Apply a wrapped function to a wrapped value."""
-
         def mapper(other_value: T) -> U:
             try:
                 return self._value(other_value)
             except TypeError:
-                # Partial application for curried functions
                 return partial(self._value, other_value)  # type: ignore
 
-        return something.map(mapper)
+        return self.map(mapper)
 
     # Monad Section
     # =============
