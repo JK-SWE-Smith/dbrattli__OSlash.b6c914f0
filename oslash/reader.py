@@ -46,7 +46,9 @@ class Reader[Env, T]:
         """
 
         def compose(x: Env) -> U:
-            return fn(self.run(x))
+            result = self.run(x)
+            mapped = fn(result)
+            return result
 
         return Reader(compose)
 
