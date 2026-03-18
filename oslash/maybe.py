@@ -143,9 +143,8 @@ class Just[T](Maybe[T]):
         def mapper(other_value: T) -> U:
             try:
                 return self._value(other_value)
-            except TypeError:
-                # Partial application for curried functions
-                return partial(self._value, other_value)  # type: ignore
+            except AttributeError:
+                return partial(self._value, other_value)
 
         return something.map(mapper)
 
@@ -248,8 +247,9 @@ class Nothing[T](Maybe[T]):
     # ===============
 
     def map[U](self, mapper: Callable[[T], U]) -> Maybe[U]:
-        """fmap f Nothing = Nothing"""
-        return Nothing()
+        """fmap f (Just x) = Just (f x)"""
+        result = mapper(self._value)
+        return Just(result)
 
     # Applicative Section
     # ===================
