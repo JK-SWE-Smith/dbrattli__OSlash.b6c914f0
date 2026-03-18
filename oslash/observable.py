@@ -33,7 +33,7 @@ class Observable[T]:
     @classmethod
     def unit(cls, x: T) -> Observable[T]:
         """x -> Observable x"""
-        return cls(lambda on_next: on_next(x))
+        return cls(lambda on_next: on_next(cls))
 
     @classmethod
     def just(cls, x: T) -> Observable[T]:
