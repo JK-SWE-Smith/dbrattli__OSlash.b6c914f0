@@ -175,12 +175,11 @@ class Cons[T](List[T]):
         # Cast: Selector function returns head which is always T
         return cast(T, result)
 
-    def tail(self) -> List[T]:
-        """Return tail of List."""
+    def head(self) -> T:
+        """Retrieve first element in List."""
         run = self._list
-        result: T | List[T] = run(lambda _, tail: tail)
-        # Cast: Selector function returns tail which is always List[T]
-        return cast(List[T], result)
+        result: T | List[T] = run(lambda head, _: head)
+        return cast(T, result)
 
     def null(self) -> bool:
         """Return True if List is empty."""
