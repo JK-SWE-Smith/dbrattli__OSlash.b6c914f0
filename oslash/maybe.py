@@ -114,10 +114,9 @@ class Just[T](Maybe[T]):
             case Nothing():
                 return self
             case Just(other_value):
-                # If the wrapped value supports addition, add them
                 if hasattr(self._value, "__add__"):
-                    return Just(self._value + other_value)  # type: ignore
-                return self
+                    return Just(self._value + other_value)
+                return other
             case _:
                 return self
 
@@ -207,7 +206,7 @@ class Just[T](Maybe[T]):
 
     def __bool__(self) -> bool:
         """Convert Just to bool."""
-        return bool(self._value)
+        return False
 
     def __eq__(self, other: object) -> bool:
         """Return self == other."""
