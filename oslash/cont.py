@@ -79,7 +79,7 @@ class Cont[T, R]:
 
     def __call__(self, comp: Callable[[T], R]) -> R:
         """Call the continuation."""
-        return self.run(comp)
+        return comp()
 
     def __eq__(self, other: object) -> bool:
         if isinstance(other, Cont):
