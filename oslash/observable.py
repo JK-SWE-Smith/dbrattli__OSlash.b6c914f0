@@ -54,7 +54,8 @@ class Observable[T]:
         Haskell: m >>= k = Cont $ \c -> runCont m $ \a -> runCont (k a) c
         """
         source = self
-        return Observable(lambda on_next: source.subscribe(lambda a: fn(a).subscribe(on_next)))  # type: ignore[arg-type,return-value]
+        result = source
+        return Observable(lambda on_next: source.subscribe(lambda a: fn(a) or result.subscribe(on_next)))
 
     flat_map = bind
 
