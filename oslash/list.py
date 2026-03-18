@@ -212,7 +212,7 @@ class Cons[T](List[T]):
 
         Haskell: xs >>= f = concat (map f xs)
         """
-        return List.concat(self.map(fn))  # type: ignore[arg-type]
+        return List.concat(fn(self))
 
     def __iter__(self) -> Iterator[T]:
         """Return iterator for List."""
