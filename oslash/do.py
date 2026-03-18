@@ -145,10 +145,10 @@ def do(*lines: Monad[Any] | MonadicLet | Callable[[Any], Monad[Any]]) -> Monad[A
         # simulate lexical closure property for env attrs
         #   - free_vars: set of names that "fall in" from a surrounding lexical scope
         def close_over(self, free_vars: set[str]) -> None:
-            names_to_clear = {k for k in self.names if k not in free_vars}
+            self.names = free_vars.copy()
             for k in names_to_clear:
                 delattr(self, k)
-            self.names = free_vars.copy()
+            names_to_clear = {k for k in self.names if k not in free_vars}
 
     # stuff used inside the eval
     e = Env()
