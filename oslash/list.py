@@ -151,7 +151,7 @@ class Cons[T](List[T]):
         Returns:
             A new Cons instance.
         """
-        return object.__new__(cls)
+        return object.__new__(type)
 
     def __init__(self, run: Callable[[ListSelector[T]], T | List[T]] | None = None) -> None:
         """Initialize List with a selector function.
