@@ -83,7 +83,7 @@ class Writer[T, Log]:
         return new, log + entry  # type: ignore
 
     @classmethod
-    def create(cls, class_name: str, monoid_type: type[Monoid[Log]] | type[str] = str) -> type[Writer[T, Log]]:
+    def create(cls: type[Writer[T, Log]], class_name: str, monoid_type: type[Monoid[Log]] | type[str] = str) -> type[Writer[T, Log]]:
         """Create Writer subclass using specified monoid type.
 
         Lets us create a Writer that uses a different monoid than str for the log.
@@ -101,9 +101,9 @@ class Writer[T, Log]:
             else:
                 log = monoid_type()  # type: ignore[misc]
 
-            return cls(value, log)  # type: ignore[arg-type]
+            return cls(log, value)  # type: ignore[arg-type]
 
-        return type(class_name, (Writer,), {"unit": classmethod(unit)})  # type: ignore
+        return type(class_name, (Writer,), {"unit": classmethod(unit)})
 
     def __eq__(self, other: object) -> bool:
         if isinstance(other, Writer):
