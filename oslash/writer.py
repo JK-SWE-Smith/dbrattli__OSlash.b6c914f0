@@ -47,10 +47,8 @@ class Writer[T, Log]:
         """
         a, w = self.run()
         b, w_ = func(a).run()
-        # Log type must support addition (Monoid)
-        w__: Log = w + w_  # type: ignore[operator]
-        # Any: Log type is generic and determined at runtime
-        return Writer(b, w__)  # type: ignore[arg-type]
+        w__: Log = w_ + w  # type: ignore[operator]
+        return Writer(b, w__)
 
     @classmethod
     def unit(cls, value: T) -> Writer[T, Log]:
