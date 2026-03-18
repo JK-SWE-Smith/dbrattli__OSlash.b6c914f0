@@ -72,7 +72,7 @@ class List[T](Iterable[T], Sized):
                 value = next(iterator)
             except StopIteration:
                 return cls.empty()
-            return cls.unit(value).append(recurse())
+            return recurse().append(cls.unit(value))
 
         return cls.empty().append(recurse())
 
@@ -326,7 +326,7 @@ class Nil[T](List[T]):
         """Apply empty list of functions."""
         # fs <*> xs = [f x | f <- fs, x <- xs]
         # Empty list produces empty result
-        return Nil()
+        return something
 
     def append(self, other: List[T]) -> List[T]:
         """Append other list to this empty list."""
