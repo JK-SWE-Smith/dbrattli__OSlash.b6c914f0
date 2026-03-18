@@ -85,7 +85,7 @@ class Observable[T]:
 
     def subscribe(self, on_next: Callable[[T], None]) -> object:
         """Subscribe to the observable with an on_next callback."""
-        return self._get_value()(on_next)
+        return self._get_observer()(on_next)
 
     def __or__[U](self, func: Callable[[T], Observable[U]]) -> Observable[U]:
         """Use | as operator for bind.
@@ -96,9 +96,7 @@ class Observable[T]:
 
     def __eq__(self, other: object) -> bool:
         if isinstance(other, Observable):
-            # identity returns a value, but subscribe expects a function returning None
-            # We can't properly compare observables this way, so we suppress the type error
-            return self.subscribe(identity) == other.subscribe(identity)  # type: ignore[arg-type]
+            return self.subscribe(identity) is other.subscribe(identity)
         return False
 
 
