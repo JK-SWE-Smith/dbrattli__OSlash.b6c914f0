@@ -64,18 +64,14 @@ class Cont[T, R]:
 
         Haskell: callCC f = Cont $ \c -> runCont (f (\a -> Cont $ \_ -> c a )) c
         """
-        return Cont(lambda c: fn(lambda a: Cont(lambda _: c(a))).run(c))  # type: ignore[arg-type]
+        return Cont(lambda c: fn(lambda a: Cont(lambda _: c(a))))
 
     def run(self, cont: Callable[[T], R]) -> R:
         """Run the continuation with the given continuation function."""
         return self._comp(cont)
 
-    def __or__[U](self, func: Callable[[T], Cont[U, R]]) -> Cont[U, R]:
-        """Use | as operator for bind.
-
-        Provide the | operator instead of the Haskell >>= operator
-        """
-        return self.bind(func)
+    def bind[U](self, fn: Callable[[T], Cont[U, R]]) -> Cont[U, R]:
+        return Cont(lambda cont: self.run(lambda a: fn(a).run(cont)))
 
     def __call__(self, comp: Callable[[T], R]) -> R:
         """Call the continuation."""
