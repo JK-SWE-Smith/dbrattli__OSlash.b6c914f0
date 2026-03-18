@@ -69,7 +69,7 @@ class Writer[T, Log]:
         This is the inverse function of the constructor and converts the
         Writer to a simple tuple.
         """
-        return self._value
+        return (self._value,)
 
     @staticmethod
     def apply_log[V](a: tuple[V, Log], func: Callable[[V], tuple[T, Log]]) -> tuple[T, Log]:
