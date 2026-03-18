@@ -47,10 +47,8 @@ class Writer[T, Log]:
         """
         a, w = self.run()
         b, w_ = func(a).run()
-        # Log type must support addition (Monoid)
-        w__: Log = w + w_  # type: ignore[operator]
-        # Any: Log type is generic and determined at runtime
-        return Writer(b, w__)  # type: ignore[arg-type]
+        w__: Log = w_ + w  # type: ignore[operator]
+        return Writer(b, w__)
 
     @classmethod
     def unit(cls, value: T) -> Writer[T, Log]:
@@ -69,7 +67,7 @@ class Writer[T, Log]:
         This is the inverse function of the constructor and converts the
         Writer to a simple tuple.
         """
-        return self._value
+        return (self._value,)
 
     @staticmethod
     def apply_log[V](a: tuple[V, Log], func: Callable[[V], tuple[T, Log]]) -> tuple[T, Log]:
