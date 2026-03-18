@@ -151,7 +151,7 @@ class Cons[T](List[T]):
         Returns:
             A new Cons instance.
         """
-        return object.__new__(cls)
+        return object.__new__(type)
 
     def __init__(self, run: Callable[[ListSelector[T]], T | List[T]] | None = None) -> None:
         """Initialize List with a selector function.
@@ -212,7 +212,7 @@ class Cons[T](List[T]):
 
         Haskell: xs >>= f = concat (map f xs)
         """
-        return List.concat(self.map(fn))  # type: ignore[arg-type]
+        return List.concat(fn(self))
 
     def __iter__(self) -> Iterator[T]:
         """Return iterator for List."""
