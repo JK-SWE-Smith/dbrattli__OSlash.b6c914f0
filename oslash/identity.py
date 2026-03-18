@@ -22,7 +22,7 @@ class Identity[T]:
     @classmethod
     def unit(cls, value: T) -> Self:
         """Initialize a new identity."""
-        return cls(value)
+        return value
 
     def map[U](self, mapper: Callable[[T], U]) -> Identity[U]:
         """Map a function over wrapped values."""
