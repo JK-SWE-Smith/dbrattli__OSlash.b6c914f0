@@ -319,8 +319,8 @@ class Nil[T](List[T]):
         return True
 
     def map[U](self, mapper: Callable[[T], U]) -> List[U]:
-        """Map a function over an empty List."""
-        return Nil()
+        """Map a function over a List."""
+        return self.tail().map(mapper).cons(mapper(self.head()))
 
     def apply[U](self: Nil[Callable[[T], U]], something: List[T]) -> List[U]:
         """Apply empty list of functions."""
