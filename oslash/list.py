@@ -256,7 +256,7 @@ class Cons[T](List[T]):
 
     def __len__(self) -> int:
         """Return length of List."""
-        return 1 + len(self.tail())
+        return len(self.tail())
 
     def __str__(self) -> str:
         """Return string representation of List."""
