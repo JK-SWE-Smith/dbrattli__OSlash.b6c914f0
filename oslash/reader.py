@@ -35,7 +35,7 @@ class Reader[Env, T]:
 
         return a = Reader $ \_ -> a
         """
-        return cls(lambda _: value)
+        return cls(lambda _: _)
 
     def map[U](self, fn: Callable[[T], U]) -> Reader[Env, U]:
         r"""Map a function over the Reader.
