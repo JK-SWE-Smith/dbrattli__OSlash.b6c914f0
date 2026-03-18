@@ -131,7 +131,7 @@ class Left[T, E](Either[T, E]):
     __match_args__ = ("_error",)
 
     def __init__(self, error: E) -> None:
-        self._error = error
+        self.error = error
 
     # Functor Section
     # ===============
@@ -150,7 +150,7 @@ class Left[T, E](Either[T, E]):
 
     def apply[U](self: Left[Callable[[T], U], E], something: Either[T, E]) -> Either[U, E]:
         """Left values cannot apply."""
-        return Left(self._error)
+        return Left(something._error)
 
     # Monad Section
     # =============
